@@ -1,0 +1,637 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+  --bg:#f1f1f1;
+  --card:#ffffff;
+  --text:#111111;
+  --red:#c40d1e;
+  --yellow:#ffbf00;
+  --gray:#6b7280;
+  --border:#e5e7eb;
+  --shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark{
+  --bg:#000000;
+  --card:#0a0a0a;
+  --text:#ffffff;
+  --gray:#cfcfcf;
+  --border:#181818;
+  --shadow:0 10px 30px rgba(0,0,0,.95);
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  transition:.3s ease;
+  min-height:100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:20px 5%;
+
+  background:var(--card);
+
+  border-bottom:1px solid var(--border);
+
+  box-shadow:var(--shadow);
+
+  backdrop-filter:blur(10px);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.5rem;
+  letter-spacing:2px;
+  color:var(--red);
+}
+
+/* =========================
+   HEADER RIGHT
+========================= */
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* =========================
+   SEARCH INPUT
+========================= */
+
+.header input{
+  width:260px;
+
+  padding:13px 18px;
+
+  border:none;
+  outline:none;
+
+  border-radius:12px;
+
+  background:#f3f4f6;
+
+  font-size:1rem;
+
+  transition:.3s;
+}
+
+.header input:focus{
+  transform:scale(1.02);
+}
+
+body.dark .header input{
+  background:#111111;
+  color:white;
+  border:1px solid #222;
+}
+
+/* =========================
+   THEME BUTTON
+========================= */
+
+#themeToggle{
+  width:52px;
+  height:52px;
+
+  border:none;
+  border-radius:50%;
+
+  background:var(--red);
+
+  color:white;
+
+  font-size:1.2rem;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+#themeToggle:hover{
+  transform:scale(1.08);
+}
+
+/* =========================
+   TITLE SECTION
+========================= */
+
+.title-section{
+  padding:35px 5% 20px;
+}
+
+.title-section h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;
+  letter-spacing:1px;
+}
+
+/* =========================
+   MOVIES GRID
+========================= */
+
+.movies-container{
+  padding:10px 5% 60px;
+
+  display:grid;
+
+  grid-template-columns:1fr;
+
+  gap:30px;
+
+  justify-items:center;
+}
+
+/* =========================
+   MOVIE CARD
+========================= */
+
+.movie-card{
+  position:relative;
+
+  width:100%;
+  max-width:340px;
+
+  background:var(--card);
+
+  overflow:hidden;
+
+  box-shadow:var(--shadow);
+
+  transition:.3s ease;
+}
+
+.movie-card:hover{
+  transform:translateY(-10px);
+}
+
+/* =========================
+   MOVIE IMAGE (CORREGIDO - OPCIÓN 1)
+========================= */
+
+.movie-card img{
+  width:100%;
+  height:380px;
+
+  object-fit:cover;
+
+  display:block;
+
+  border-radius:0;
+}
+
+body.dark .movie-card img {
+  background: #000000; /* Fondo completamente negro adaptado al modo oscuro */
+}
+
+/* =========================
+   TAGS (CORREGIDO - NO TAPA LA IMAGEN)
+========================= */
+
+.tag{
+  position:relative;
+
+  top:0;
+  left:0;
+
+  width:100%;
+
+  text-align:center;
+
+  padding:10px;
+
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:1.2rem;
+
+  letter-spacing:1px;
+
+  z-index:10;
+}
+
+.estreno{
+  background:var(--red);
+  color:white;
+}
+
+.preventa{
+  background:var(--yellow);
+  color:black;
+}
+
+/* =========================
+   MOVIE INFO
+========================= */
+
+.movie-info{
+  padding:20px;
+}
+
+.movie-info h2{
+  font-size:1.3rem;
+  margin-bottom:10px;
+}
+
+.movie-info p{
+  color:var(--gray);
+  margin-bottom:18px;
+  font-size:.95rem;
+}
+
+/* =========================
+   BUY BUTTON
+========================= */
+
+.buy-btn{
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+  border-radius:12px;
+
+  background:var(--red);
+
+  color:white;
+
+  font-size:1rem;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.buy-btn:hover{
+  transform:translateY(-2px);
+  opacity:.92;
+}
+
+/* =========================
+   MODAL (CORREGIDO CON SCROLL)
+========================= */
+
+.modal{
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,.85);
+
+  display:flex;
+
+  justify-content:center;
+  align-items:flex-start;
+
+  padding:40px 20px;
+
+  z-index:2000;
+
+  overflow-y:auto;
+}
+
+/* =========================
+   MODAL CONTENT
+========================= */
+
+.modal-content{
+  position:relative;
+
+  width:100%;
+  max-width:520px;
+
+  background:var(--card);
+
+  border-radius:20px;
+
+  padding:30px;
+
+  border:1px solid var(--border);
+
+  box-shadow:var(--shadow);
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close-btn{
+  position:absolute;
+
+  top:15px;
+  right:20px;
+
+  font-size:1.4rem;
+
+  cursor:pointer;
+}
+
+/* =========================
+   MODAL TITLES
+========================= */
+
+.modal h2{
+  margin-bottom:25px;
+}
+
+.modal h3{
+  margin:25px 0 15px;
+}
+
+/* =========================
+   PANTALLA Y LEYENDA
+========================= */
+
+.screen {
+  background: #cbd5e1;
+  color: #1e293b;
+  text-align: center;
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  border-radius: 4px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.7);
+}
+
+body.dark .screen {
+  background: #334155;
+  color: #f8fafc;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.legend {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 25px;
+  background: #f3f4f6;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+body.dark .legend {
+  background: #111111;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+
+.seat-demo {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.seat-demo.available { background: #22c55e; }
+.seat-demo.selected-demo { background: #2563eb; }
+.seat-demo.occupied-demo { background: #ef4444; }
+
+/* =========================
+   SEATS GRID
+========================= */
+
+.seats{
+  display:grid;
+
+  grid-template-columns:repeat(5,1fr);
+
+  gap:12px;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   SEAT
+========================= */
+
+.seat{
+  width:100%;
+
+  aspect-ratio:1/1;
+
+  border-radius:10px;
+
+  background:#22c55e;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:1.3rem;
+
+  cursor:pointer;
+
+  transition:.2s;
+  user-select: none;
+}
+
+.seat:hover{
+  transform:scale(1.08);
+}
+
+.seat.selected{
+  background:#2563eb;
+}
+
+.seat.occupied{
+  background:#ef4444;
+  cursor:not-allowed;
+}
+
+/* =========================
+   DATETIME LAYOUT
+========================= */
+
+.datetime-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.datetime-container select {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* =========================
+   SELECT
+========================= */
+
+select{
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+  outline:none;
+
+  border-radius:12px;
+
+  margin-bottom:20px;
+
+  background:#f3f4f6;
+
+  font-size:1rem;
+}
+
+body.dark select{
+  background:#111111;
+  color:white;
+  border:1px solid #222;
+}
+
+/* =========================
+   CONFIRM BUTTON
+========================= */
+
+.confirm-btn{
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+  border-radius:12px;
+
+  background:var(--red);
+
+  color:white;
+
+  font-size:1rem;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+.confirm-btn:hover{
+  opacity:.92;
+  transform:translateY(-2px);
+}
+
+/* =========================
+   NO RESULTS
+========================= */
+
+#noResults{
+  text-align:center;
+
+  font-size:1.2rem;
+
+  padding-bottom:40px;
+}
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden{
+  display:none;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(min-width:600px){
+
+  .movies-container{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media(min-width:1024px){
+
+  .movies-container{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+  .header{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .header-right{
+    width:100%;
+    justify-content:center;
+  }
+
+  .header input{
+    width:100%;
+  }
+
+  .movie-card img{
+    height:340px; 
+    object-fit:cover;
+  }
+
+  .title-section h1{
+    font-size:1.7rem;
+  }
+
+  .modal-content{
+    padding:22px;
+  }
+
+  .datetime-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+}
